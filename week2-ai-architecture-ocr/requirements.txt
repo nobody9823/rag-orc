@@ -1,0 +1,8 @@
+pillow==10.4.0
+opencv-python==4.10.0.84
+numpy==2.0.1
+pytesseract==0.3.13
+easyocr==1.7.1
+pdfplumber==0.11.4
+PyMuPDF==1.24.9
+

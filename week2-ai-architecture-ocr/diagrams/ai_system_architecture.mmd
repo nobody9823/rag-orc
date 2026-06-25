@@ -1,0 +1,42 @@
+flowchart LR
+    user[User or Client App] --> ingest[Document Ingestion]
+    api[API or Batch Job] --> ingest
+    folder[Shared Folder] --> ingest
+
+    ingest --> validate[Validate File Type, Size, Security]
+    validate --> storage[(Object Storage)]
+    validate --> route{Document Type}
+
+    route -->|Digital PDF| pdftext[Extract Text with pdfplumber]
+    route -->|Scanned PDF| render[Render Pages with PyMuPDF]
+    route -->|Image| preprocess[Image Preprocessing]
+
+    render --> preprocess
+    preprocess --> ocr[OCR Engine: Tesseract, EasyOCR, Cloud OCR]
+    pdftext --> normalize[Normalize Text]
+    ocr --> normalize
+
+    normalize --> tables[Extract Tables]
+    normalize --> clean[Clean Text]
+    tables --> clean
+    clean --> chunk[Chunk Text for RAG]
+
+    chunk --> embed[Embedding Model]
+    embed --> vectordb[(Vector Database)]
+    chunk --> metadb[(Metadata Database)]
+    storage --> metadb
+
+    app[Question or Task] --> retrieve[Retriever]
+    retrieve --> vectordb
+    retrieve --> metadb
+    retrieve --> rerank[Rerank and Filter]
+    rerank --> prompt[Prompt Builder with Citations]
+    prompt --> llm[LLM]
+    llm --> guardrails[Safety, Policy, Format Checks]
+    guardrails --> answer[Answer with Sources]
+
+    ocr --> observe[Logs, Metrics, Confidence Scores]
+    retrieve --> observe
+    llm --> observe
+    observe --> review[Human Review Queue]
+

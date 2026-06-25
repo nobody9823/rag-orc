@@ -1,0 +1,38 @@
+{
+  "passing_score": 80,
+  "students": [
+    {
+      "id": "1",
+      "name": "An Nguyen",
+      "email": "an@example.com",
+      "score": 85,
+      "email_valid": true
+    },
+    {
+      "id": "2",
+      "name": "Binh Tran",
+      "email": "binh@example.com",
+      "score": 92,
+      "email_valid": true
+    },
+    {
+      "id": "3",
+      "name": "Chi Le",
+      "email": "chi@example.com",
+      "score": 74,
+      "email_valid": true
+    },
+    {
+      "id": "4",
+      "name": "Dung Pham",
+      "email": "dung@example.com",
+      "score": 88,
+      "email_valid": true
+    }
+  ],
+  "stats": {
+    "average_score": null,
+    "top_student": null,
+    "note": "Install pandas with: pip install -r requirements.txt"
+  }
+}
